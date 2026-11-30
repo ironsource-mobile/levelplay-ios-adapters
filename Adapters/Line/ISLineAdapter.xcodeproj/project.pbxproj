@@ -9,7 +9,11 @@
 /* Begin PBXBuildFile section */
 		04DC49A5193A32BACEF282DC /* ISLineConstants.h in Headers */ = {isa = PBXBuildFile; fileRef = FD3BF1CA1CA88CE4DE0B3B84 /* ISLineConstants.h */; };
 		07C6B23AE6F0EA0146F226D5 /* ISLineAdapter.h in Headers */ = {isa = PBXBuildFile; fileRef = 79D31002A661499DF1B92874 /* ISLineAdapter.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		08A9CFD66E9417BCDC8377B8 /* ISLineBannerDelegate.h in Headers */ = {isa = PBXBuildFile; fileRef = 31F733E543583647B0808205 /* ISLineBannerDelegate.h */; };
+		0D504167A33946E5364D89F8 /* ISLineBannerAdapter.h in Headers */ = {isa = PBXBuildFile; fileRef = 0AE67B0A848F57BD246A71C3 /* ISLineBannerAdapter.h */; };
+		1B97264C91A465C91D09B14B /* ISLineBannerAdapter.m in Sources */ = {isa = PBXBuildFile; fileRef = 35AF8F6D499E35AA9C90222D /* ISLineBannerAdapter.m */; };
 		1DB9A71D5092DEA63AF07A63 /* ISLineAdapter+Internal.h in Headers */ = {isa = PBXBuildFile; fileRef = AD602C583458305FCF30EF96 /* ISLineAdapter+Internal.h */; };
+		1FAA8B7156D71BD231B646A1 /* ISLineBannerDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 650092BE1C9415F0FFB5F613 /* ISLineBannerDelegate.m */; };
 		255339EEDD2918CAB6FD7442 /* ISLineInterstitialDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 12E50CF472BC110594AC0F5B /* ISLineInterstitialDelegate.m */; };
 		3621CF5E018A5C952DC2481D /* ISLineRewardedDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 00D074C9554D4F3C707C18D2 /* ISLineRewardedDelegate.m */; };
 		3819EEDDBC364CD78DD21658 /* ISLineInterstitialDelegate.h in Headers */ = {isa = PBXBuildFile; fileRef = AF2E52C06825C479B055D033 /* ISLineInterstitialDelegate.h */; };
@@ -23,8 +27,12 @@
 
 /* Begin PBXFileReference section */
 		00D074C9554D4F3C707C18D2 /* ISLineRewardedDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ISLineRewardedDelegate.m; sourceTree = "<group>"; };
+		0AE67B0A848F57BD246A71C3 /* ISLineBannerAdapter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ISLineBannerAdapter.h; sourceTree = "<group>"; };
 		12E50CF472BC110594AC0F5B /* ISLineInterstitialDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ISLineInterstitialDelegate.m; sourceTree = "<group>"; };
+		31F733E543583647B0808205 /* ISLineBannerDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ISLineBannerDelegate.h; sourceTree = "<group>"; };
+		35AF8F6D499E35AA9C90222D /* ISLineBannerAdapter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ISLineBannerAdapter.m; sourceTree = "<group>"; };
 		581BB995DDB3019C5E87C3FE /* ISLineInterstitialAdapter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ISLineInterstitialAdapter.m; sourceTree = "<group>"; };
+		650092BE1C9415F0FFB5F613 /* ISLineBannerDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ISLineBannerDelegate.m; sourceTree = "<group>"; };
 		79D31002A661499DF1B92874 /* ISLineAdapter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ISLineAdapter.h; sourceTree = "<group>"; };
 		7A91DD69FE88D5FC33FDE0F9 /* ISLineRewardedDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ISLineRewardedDelegate.h; sourceTree = "<group>"; };
 		8C42FC0C11C870B79BC53E3A /* ISLineAdapter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ISLineAdapter.m; sourceTree = "<group>"; };
@@ -38,6 +46,17 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		14A6C4B59C024017D2B924ED /* Banner */ = {
+			isa = PBXGroup;
+			children = (
+				0AE67B0A848F57BD246A71C3 /* ISLineBannerAdapter.h */,
+				35AF8F6D499E35AA9C90222D /* ISLineBannerAdapter.m */,
+				31F733E543583647B0808205 /* ISLineBannerDelegate.h */,
+				650092BE1C9415F0FFB5F613 /* ISLineBannerDelegate.m */,
+			);
+			path = Banner;
+			sourceTree = "<group>";
+		};
 		4D5F7E3B7387A31A5BF4FB55 /* ISLineAdapter */ = {
 			isa = PBXGroup;
 			children = (
@@ -45,6 +64,7 @@
 				8C42FC0C11C870B79BC53E3A /* ISLineAdapter.m */,
 				AD602C583458305FCF30EF96 /* ISLineAdapter+Internal.h */,
 				FD3BF1CA1CA88CE4DE0B3B84 /* ISLineConstants.h */,
+				14A6C4B59C024017D2B924ED /* Banner */,
 				97E799A28E3946ADDA7EDA92 /* Interstitial */,
 				8E7F944C86F3FFA496CCC5D1 /* Rewarded */,
 			);
@@ -98,6 +118,8 @@
 			files = (
 				1DB9A71D5092DEA63AF07A63 /* ISLineAdapter+Internal.h in Headers */,
 				07C6B23AE6F0EA0146F226D5 /* ISLineAdapter.h in Headers */,
+				0D504167A33946E5364D89F8 /* ISLineBannerAdapter.h in Headers */,
+				08A9CFD66E9417BCDC8377B8 /* ISLineBannerDelegate.h in Headers */,
 				04DC49A5193A32BACEF282DC /* ISLineConstants.h in Headers */,
 				FF4A88C524732F206B78655E /* ISLineInterstitialAdapter.h in Headers */,
 				3819EEDDBC364CD78DD21658 /* ISLineInterstitialDelegate.h in Headers */,
@@ -135,7 +157,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					36A88B90AF55EDD56C2AE49B = {
 						DevelopmentTeam = NLKYWCU5C3;
@@ -189,6 +211,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				4F30582CE95C3F424679BDC3 /* ISLineAdapter.m in Sources */,
+				1B97264C91A465C91D09B14B /* ISLineBannerAdapter.m in Sources */,
+				1FAA8B7156D71BD231B646A1 /* ISLineBannerDelegate.m in Sources */,
 				434CBF6C733E12EBB50C0862 /* ISLineInterstitialAdapter.m in Sources */,
 				255339EEDD2918CAB6FD7442 /* ISLineInterstitialDelegate.m in Sources */,
 				BB4D9125518BF4DE2506884C /* ISLineRewardedAdapter.m in Sources */,

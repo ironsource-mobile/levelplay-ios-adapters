@@ -6,6 +6,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <CoreGraphics/CoreGraphics.h>
 
 // Network name
 static NSString * const networkName = @"Line";
@@ -32,6 +33,18 @@ static NSString * const logAdapterNil = @"Network adapter is nil";
 static NSString * const logNoAd = @"no ad";
 static NSString * const logMissingParam = @"Missing or invalid %@";
 static NSString * const logCallbackEmpty = @"";
+static NSString * const logUnsupportedBannerSize = @"Unsupported banner size";
+
+// Banner size descriptions
+static NSString * const sizeBanner = @"BANNER";
+static NSString * const sizeRectangle = @"RECTANGLE";
+static NSString * const sizeSmart = @"SMART";
+
+// Banner dimensions
+static CGFloat const bannerWidth = 320;
+static CGFloat const bannerHeight = 50;
+static CGFloat const rectangleWidth = 300;
+static CGFloat const rectangleHeight = 250;
 
 // Error codes
 static NSInteger const lineNoFillErrorCode = 2; // kFADErrorCodeNoAd

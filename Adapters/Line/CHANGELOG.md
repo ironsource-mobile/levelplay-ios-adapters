@@ -1,5 +1,8 @@
 # Changelog
 
+## Version 5.10.0
+* Added support for Banner ad format (Banner and MREC sizes)
+
 ## Version 5.9.0
 * Supporting SDK version 3.1.2
 
