@@ -1,5 +1,8 @@
 # Changelog
 
+## Version 5.11.0
+* Supporting SDK version 13.7.1
+
 ## Version 5.10.0
 * Supporting SDK version 13.7.0
 
