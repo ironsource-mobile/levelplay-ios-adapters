@@ -1,5 +1,8 @@
 # Changelog
 
+## Version 5.10.0
+* Supporting SDK version 4.31.1
+
 ## Version 5.9.0
 * Supporting SDK version 4.31.0
 * Updated minimum supported iOS version to 15.0

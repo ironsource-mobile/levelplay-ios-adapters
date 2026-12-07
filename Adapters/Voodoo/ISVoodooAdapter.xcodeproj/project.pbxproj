@@ -120,6 +120,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				09A3A83872CDB6955DE28BFA /* PBXTargetDependency */,
+				2789951449A54ABE77235B30 /* PBXTargetDependency */,
 			);
 			name = ISVoodooAdapter;
 			packageProductDependencies = (
@@ -152,6 +154,10 @@
 			);
 			mainGroup = AA24D59B9885760223A693D8;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				98A34F8524BBF0171AA6451F /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
+				BE629D33BBC7B4C510762D37 /* XCRemoteSwiftPackageReference "ios-sdk-swiftpackage" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B03D3BC86CD6A85875FD5529 /* Products */;
 			projectDirPath = "";
@@ -197,6 +203,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		09A3A83872CDB6955DE28BFA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_F6A21F47-CA79-498D-93F3-286EE6DB85FA" /* UnityMediationSDK */;
+		};
+		2789951449A54ABE77235B30 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_3C54CA0E-1302-45A6-AFF8-EBEB14A5EDB1" /* VoodooAdn */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0E990DFF426D2066F2586386 /* Debug */ = {
@@ -396,6 +413,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		98A34F8524BBF0171AA6451F /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 9.8.0;
+			};
+		};
+		BE629D33BBC7B4C510762D37 /* XCRemoteSwiftPackageReference "ios-sdk-swiftpackage" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/VoodooADN/ios-sdk-swiftpackage";
+			requirement = {
+				kind = exactVersion;
+				version = 4.31.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		"TEMP_3C54CA0E-1302-45A6-AFF8-EBEB14A5EDB1" /* VoodooAdn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BE629D33BBC7B4C510762D37 /* XCRemoteSwiftPackageReference "ios-sdk-swiftpackage" */;
+			productName = VoodooAdn;
+		};
+		"TEMP_F6A21F47-CA79-498D-93F3-286EE6DB85FA" /* UnityMediationSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 98A34F8524BBF0171AA6451F /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
+			productName = UnityMediationSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E7D9B89F090DD63EF037240F /* Project object */;
 }
