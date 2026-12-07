@@ -142,6 +142,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				D6D262B10526C0F27281CA1C /* PBXTargetDependency */,
+				FAD2C161ADD26BF33A801AB2 /* PBXTargetDependency */,
 			);
 			name = ISVerveAdapter;
 			packageProductDependencies = (
@@ -157,7 +159,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					CA47BEBFC10B7CCF3286E6E5 = {
 						DevelopmentTeam = NLKYWCU5C3;
@@ -174,6 +176,10 @@
 			);
 			mainGroup = 3CD0393295120D1159C12138;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FD3C6D1AD28E9271D56FC0DE /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
+				D9AE70935271833CF2E0AD6C /* XCRemoteSwiftPackageReference "hybid-ios-spm-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 10968D336927431BB4603429 /* Products */;
 			projectDirPath = "";
@@ -221,6 +227,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D6D262B10526C0F27281CA1C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_D9AD2F73-15DE-4B78-8124-F71BA2370781" /* UnityMediationSDK */;
+		};
+		FAD2C161ADD26BF33A801AB2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_7C4DCD8B-CC3C-4D30-A356-377A8791361C" /* HyBid */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0B98E9B1EAEB0F9E2FF6DF76 /* Debug */ = {
@@ -420,6 +437,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D9AE70935271833CF2E0AD6C /* XCRemoteSwiftPackageReference "hybid-ios-spm-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/vervegroup/hybid-ios-spm-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 3.10.0;
+			};
+		};
+		FD3C6D1AD28E9271D56FC0DE /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 9.8.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		"TEMP_7C4DCD8B-CC3C-4D30-A356-377A8791361C" /* HyBid */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D9AE70935271833CF2E0AD6C /* XCRemoteSwiftPackageReference "hybid-ios-spm-sdk" */;
+			productName = HyBid;
+		};
+		"TEMP_D9AD2F73-15DE-4B78-8124-F71BA2370781" /* UnityMediationSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FD3C6D1AD28E9271D56FC0DE /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
+			productName = UnityMediationSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 2B95DD2E5C84E97B5F91ED88 /* Project object */;
 }
