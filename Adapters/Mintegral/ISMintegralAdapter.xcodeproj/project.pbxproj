@@ -142,6 +142,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				1DA3F0C77F060A004B34E849 /* PBXTargetDependency */,
+				D3651DEA8D4B7EBB7BE5DCAD /* PBXTargetDependency */,
 			);
 			name = ISMintegralAdapter;
 			packageProductDependencies = (
@@ -157,7 +159,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					155BD960846C8746E609FAD7 = {
 						DevelopmentTeam = NLKYWCU5C3;
@@ -174,6 +176,10 @@
 			);
 			mainGroup = D3159732E57204C4C91F5027;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				943B25F93E40937AFEA0CBFC /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
+				0A0FC84B0EBD6190C6403616 /* XCRemoteSwiftPackageReference "MintegralAdSDK-Swift-Package" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 46ADDCA98C6409077EDD41CE /* Products */;
 			projectDirPath = "";
@@ -221,6 +227,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1DA3F0C77F060A004B34E849 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_118B0A8F-A9DF-4EF6-B4BD-2558453DC31C" /* UnityMediationSDK */;
+		};
+		D3651DEA8D4B7EBB7BE5DCAD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_11717064-08FD-487F-A6C2-584D70368490" /* MintegralAdSDK */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		2A92DF79367411DAB6A48800 /* Debug */ = {
@@ -420,6 +437,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0A0FC84B0EBD6190C6403616 /* XCRemoteSwiftPackageReference "MintegralAdSDK-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Mintegral-official/MintegralAdSDK-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 8.2.0;
+			};
+		};
+		943B25F93E40937AFEA0CBFC /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 9.8.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		"TEMP_11717064-08FD-487F-A6C2-584D70368490" /* MintegralAdSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A0FC84B0EBD6190C6403616 /* XCRemoteSwiftPackageReference "MintegralAdSDK-Swift-Package" */;
+			productName = MintegralAdSDK;
+		};
+		"TEMP_118B0A8F-A9DF-4EF6-B4BD-2558453DC31C" /* UnityMediationSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 943B25F93E40937AFEA0CBFC /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
+			productName = UnityMediationSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A76DCB2A96A9777F8CA89897 /* Project object */;
 }
