@@ -142,6 +142,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				8877E2EC043B10FCD98BD7CB /* PBXTargetDependency */,
+				967A6E0CB4D2D01970CE5E94 /* PBXTargetDependency */,
 			);
 			name = ISPangleAdapter;
 			packageProductDependencies = (
@@ -174,6 +176,10 @@
 			);
 			mainGroup = F3E34B46E9CAB23FFE07470D;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				69E330EBD401337C6DFCD1C3 /* XCRemoteSwiftPackageReference "AdsGlobalPackage" */,
+				68EF98A4A61620940B5EA6E9 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 29B0DB9FBE11D09FBFE80E51 /* Products */;
 			projectDirPath = "";
@@ -222,6 +228,17 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		8877E2EC043B10FCD98BD7CB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_88AF1A4A-E594-4B71-812B-262065084E33" /* UnityMediationSDK */;
+		};
+		967A6E0CB4D2D01970CE5E94 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_35855E8B-BFCD-4DF6-9F31-FEFDFB1AC4BA" /* AdsGlobalPackage */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
 		1014CC762744FF71DC64D88F /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -237,7 +254,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = ISPangleAdapter/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -328,7 +345,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = ISPangleAdapter/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -420,6 +437,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		68EF98A4A61620940B5EA6E9 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 9.8.0;
+			};
+		};
+		69E330EBD401337C6DFCD1C3 /* XCRemoteSwiftPackageReference "AdsGlobalPackage" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/bytedance/AdsGlobalPackage";
+			requirement = {
+				kind = exactVersion;
+				version = "8.5.0-release.5";
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		"TEMP_35855E8B-BFCD-4DF6-9F31-FEFDFB1AC4BA" /* AdsGlobalPackage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 69E330EBD401337C6DFCD1C3 /* XCRemoteSwiftPackageReference "AdsGlobalPackage" */;
+			productName = AdsGlobalPackage;
+		};
+		"TEMP_88AF1A4A-E594-4B71-812B-262065084E33" /* UnityMediationSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 68EF98A4A61620940B5EA6E9 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
+			productName = UnityMediationSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 76BAB992AF1975BB187A3151 /* Project object */;
 }
