@@ -1,7 +1,0 @@
-# Uncomment the next line to define a global platform for your project
- platform :ios, '13.0'
-
-target 'ISInMobiAdapter' do
-  pod 'IronSourceSDK', '9.8.0.0'
-  pod 'InMobiSDK', '11.5.0'
-end

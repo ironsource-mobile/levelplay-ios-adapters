@@ -142,6 +142,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				FD326338404FAAFD8137AC6A /* PBXTargetDependency */,
+				D6B0A1491FA6817F3DF449F6 /* PBXTargetDependency */,
 			);
 			name = ISInMobiAdapter;
 			packageProductDependencies = (
@@ -157,7 +159,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					A74C03E3A2FD4783AD8044F5 = {
 						DevelopmentTeam = NLKYWCU5C3;
@@ -174,6 +176,10 @@
 			);
 			mainGroup = 5860FA0B38D99FDC34DD98BC;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AB76F206BF208CA891840D33 /* XCRemoteSwiftPackageReference "InMobiSDK-Swift-Package" */,
+				482AAAFF7BB3E0676AC245F7 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2A4CCB7FA38318E6B8A8082C /* Products */;
 			projectDirPath = "";
@@ -221,6 +227,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D6B0A1491FA6817F3DF449F6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_5C1EA639-8016-4933-B865-8205AFE7E7FA" /* InMobiSDK */;
+		};
+		FD326338404FAAFD8137AC6A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_8CBCCB68-76BB-4803-8E38-01BD1A440449" /* UnityMediationSDK */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0242B6FD972673CFA107B453 /* Release */ = {
@@ -420,6 +437,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		482AAAFF7BB3E0676AC245F7 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 9.8.0;
+			};
+		};
+		AB76F206BF208CA891840D33 /* XCRemoteSwiftPackageReference "InMobiSDK-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/InMobi/InMobiSDK-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 11.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		"TEMP_5C1EA639-8016-4933-B865-8205AFE7E7FA" /* InMobiSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AB76F206BF208CA891840D33 /* XCRemoteSwiftPackageReference "InMobiSDK-Swift-Package" */;
+			productName = InMobiSDK;
+		};
+		"TEMP_8CBCCB68-76BB-4803-8E38-01BD1A440449" /* UnityMediationSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 482AAAFF7BB3E0676AC245F7 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
+			productName = UnityMediationSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 10D0B4A69FD2040518C5FBCE /* Project object */;
 }
