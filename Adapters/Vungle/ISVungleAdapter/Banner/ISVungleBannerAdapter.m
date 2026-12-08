@@ -96,8 +96,6 @@
         vungleAdSize = [VungleAdSize VungleAdSizeFromCGSize:CGSizeMake(size.width, size.height)];
     } else if ([size.sizeDescription isEqualToString:sizeRectangle]) {
         vungleAdSize = [VungleAdSize VungleAdSizeMREC];
-    } else if ([size.sizeDescription isEqualToString:sizeLeaderboard]) {
-        vungleAdSize = [VungleAdSize VungleAdSizeLeaderboard];
     } else if ([size.sizeDescription isEqualToString:sizeSmart]) {
         if ([UIDevice.currentDevice userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
             vungleAdSize = [VungleAdSize VungleAdSizeLeaderboard];

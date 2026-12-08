@@ -63,7 +63,6 @@ static NSString * const logNoAdsToShowInterstitial = @"NoAdsToShow:Interstitial"
 
 // Banner size descriptions
 static NSString * const sizeRectangle = @"RECTANGLE";
-static NSString * const sizeLeaderboard = @"LEADERBOARD";
 static NSString * const sizeSmart = @"SMART";
 static NSString * const sizeCustom = @"CUSTOM";
 

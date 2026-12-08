@@ -142,6 +142,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				4A0C4A3FB097CD3CD3A8CAA2 /* PBXTargetDependency */,
+				BC831DCA7B0CE8CD4A52925D /* PBXTargetDependency */,
 			);
 			name = ISVungleAdapter;
 			packageProductDependencies = (
@@ -157,7 +159,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					28103198E0D8AF2093BBD9C7 = {
 						DevelopmentTeam = NLKYWCU5C3;
@@ -174,6 +176,10 @@
 			);
 			mainGroup = B9E079CE5AF175281F87B1C1;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E092F4BC0B3275EE8B8B182A /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
+				BF2CC6EC6F8CC4EAD982340C /* XCRemoteSwiftPackageReference "VungleAdsSDK-SwiftPackageManager" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D8CB3AA482A1A9091247580C /* Products */;
 			projectDirPath = "";
@@ -221,6 +227,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4A0C4A3FB097CD3CD3A8CAA2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_A2B50697-1CD1-4B45-AC5E-559430987345" /* UnityMediationSDK */;
+		};
+		BC831DCA7B0CE8CD4A52925D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_EF04CEB8-F9C0-43E9-8C79-78E5E7997A56" /* VungleAdsSDK */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0DFBAF61CD5AAA7887EC342E /* Release */ = {
@@ -420,6 +437,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BF2CC6EC6F8CC4EAD982340C /* XCRemoteSwiftPackageReference "VungleAdsSDK-SwiftPackageManager" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Vungle/VungleAdsSDK-SwiftPackageManager";
+			requirement = {
+				kind = exactVersion;
+				version = 7.8.1;
+			};
+		};
+		E092F4BC0B3275EE8B8B182A /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 9.8.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		"TEMP_A2B50697-1CD1-4B45-AC5E-559430987345" /* UnityMediationSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E092F4BC0B3275EE8B8B182A /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
+			productName = UnityMediationSDK;
+		};
+		"TEMP_EF04CEB8-F9C0-43E9-8C79-78E5E7997A56" /* VungleAdsSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BF2CC6EC6F8CC4EAD982340C /* XCRemoteSwiftPackageReference "VungleAdsSDK-SwiftPackageManager" */;
+			productName = VungleAdsSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6C7D48741FC30B370970C262 /* Project object */;
 }
