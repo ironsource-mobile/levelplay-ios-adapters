@@ -142,6 +142,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				FA192E43EA49ABA14ED8CBE1 /* PBXTargetDependency */,
+				0719D05FEDCDAAE5428B1AD2 /* PBXTargetDependency */,
 			);
 			name = ISMolocoAdapter;
 			packageProductDependencies = (
@@ -174,6 +176,10 @@
 			);
 			mainGroup = 4786E57AC2A2EC3029E75E57;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B1731AD5B754D3E1C2FC0A0C /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
+				2DAFCEE59963EEE5DB1CB771 /* XCRemoteSwiftPackageReference "moloco-sdk-ios-spm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C38F2CAFDF1D0163DA7BBCDD /* Products */;
 			projectDirPath = "";
@@ -221,6 +227,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0719D05FEDCDAAE5428B1AD2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_A5F20D8D-EC65-49B1-B10D-9E8184E9873D" /* MolocoSDK */;
+		};
+		FA192E43EA49ABA14ED8CBE1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_2F149920-8ABD-401B-A550-B93A24AF39D9" /* UnityMediationSDK */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		5DF56E800E7F118EDB546BDE /* Debug */ = {
@@ -420,6 +437,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2DAFCEE59963EEE5DB1CB771 /* XCRemoteSwiftPackageReference "moloco-sdk-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/moloco/moloco-sdk-ios-spm";
+			requirement = {
+				kind = exactVersion;
+				version = 4.13.1;
+			};
+		};
+		B1731AD5B754D3E1C2FC0A0C /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 9.8.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		"TEMP_2F149920-8ABD-401B-A550-B93A24AF39D9" /* UnityMediationSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B1731AD5B754D3E1C2FC0A0C /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
+			productName = UnityMediationSDK;
+		};
+		"TEMP_A5F20D8D-EC65-49B1-B10D-9E8184E9873D" /* MolocoSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2DAFCEE59963EEE5DB1CB771 /* XCRemoteSwiftPackageReference "moloco-sdk-ios-spm" */;
+			productName = MolocoSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F43EC670A70977AAE7626E1A /* Project object */;
 }

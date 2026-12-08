@@ -1,5 +1,8 @@
 # Changelog
 
+## Version 5.23.0
+* Supporting SDK version 4.13.1
+
 ## Version 5.22.0
 * Supporting SDK version 4.13.0
 
