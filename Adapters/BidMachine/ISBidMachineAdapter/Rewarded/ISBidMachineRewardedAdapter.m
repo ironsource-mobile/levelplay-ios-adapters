@@ -30,36 +30,24 @@
     NSString *placementId = [adData getString:placementIdKey];
     LogAdapterApi_Internal(logPlacementId, placementId);
 
-    NSError *placementError = nil;
-    BidMachinePlacement *placement = [BidMachineSdk.shared placement:BidMachineAdFormat.rewarded
-                                                               error:&placementError
-                                                             builder:^(id<BidMachinePlacementBuilderProtocol> builder) {
-        if (placementId.length > 0) {
-            [builder withPlacementId:placementId];
-        }
-    }];
+    ISBidMachineAdapter *adapter = (ISBidMachineAdapter *)[self getNetworkAdapter];
+    BidMachineInstance *instance = adapter.bidMachineInstance;
 
-    if (!placement || placementError) {
-        LogInternal_Error(logError, placementError.description);
+    if (!instance) {
+        LogAdapterApi_Internal(logInstanceNil);
         [delegate adDidFailToLoadWithErrorType:ISAdapterErrorTypeInternal
-                                     errorCode:placementError.code
-                                  errorMessage:placementError.description];
+                                     errorCode:ERROR_CODE_INIT_FAILED
+                                  errorMessage:logInstanceNil];
         return;
     }
 
-    BidMachineAuctionRequest *auctionRequest = [BidMachineSdk.shared auctionRequestWithPlacement:placement
-                                                                                         builder:^(id<BidMachineAuctionRequestBuilderProtocol> builder) {
-        [builder withPayload:adData.serverData];
-    }];
-
     __weak ISBidMachineRewardedAdapter *weakSelf = self;
-    [BidMachineSdk.shared rewardedWithRequest:auctionRequest
-                                   completion:^(BidMachineRewarded * _Nullable rewarded, NSError * _Nullable error) {
+    void (^completion)(BidMachineRewarded * _Nullable, BidMachineError * _Nullable) = ^(BidMachineRewarded * _Nullable rewarded, BidMachineError * _Nullable error) {
         __typeof__(self) strongSelf = weakSelf;
         if (error || !rewarded) {
             NSInteger code = error ? error.code : ERROR_CODE_NO_ADS_TO_SHOW;
             NSString *description = error ? error.description : [NSString stringWithFormat:logLoadFailed, networkName];
-            ISAdapterErrorType errorType = (code == bidMachineNoFillErrorCode) ? ISAdapterErrorTypeNoFill : ISAdapterErrorTypeInternal;
+            ISAdapterErrorType errorType = (code == BidMachineErrorCodeNoContent) ? ISAdapterErrorTypeNoFill : ISAdapterErrorTypeInternal;
             LogInternal_Error(logError, description);
             [delegate adDidFailToLoadWithErrorType:errorType
                                          errorCode:code
@@ -67,20 +55,41 @@
             return;
         }
 
+        if (!strongSelf) {
+            LogInternal_Error(logError, logAdapterNil);
+            [delegate adDidFailToLoadWithErrorType:ISAdapterErrorTypeInternal
+                                         errorCode:ISAdapterErrorInternal
+                                      errorMessage:logAdapterNil];
+            return;
+        }
+
         strongSelf.rewardedAdDelegate = [[ISBidMachineRewardedDelegate alloc] initWithAdapter:strongSelf
                                                                                      delegate:delegate];
         strongSelf.rewardedAd = rewarded;
-
         strongSelf.rewardedAd.delegate = strongSelf.rewardedAdDelegate;
-        [strongSelf.rewardedAd loadAd];
-    }];
+
+        NSString *creativeId = rewarded.auctionInfo.creativeId;
+        LogAdapterDelegate_Internal(logCreativeId, creativeId);
+        if (creativeId.length) {
+            NSDictionary<NSString *, id> *extraData = @{creativeIdKey: creativeId};
+            [delegate adDidLoadWithExtraData:extraData];
+        } else {
+            [delegate adDidLoad];
+        }
+    };
+
+    if (adData.serverData.length > 0) {
+        [instance loadRewardedWithPayload:adData.serverData completion:completion];
+    } else {
+        [instance loadRewardedWithPlacement:[adapter placementWithId:placementId] completion:completion];
+    }
 }
 
 - (void)showAdWithViewController:(UIViewController *)viewController
                           adData:(ISAdData *)adData
                         delegate:(id<ISRewardedVideoAdDelegate>)delegate {
     LogAdapterApi_Internal(logEmptyCallback);
-    
+
     if (![self isAdAvailableWithAdData:adData]) {
         NSError *error = [ISError createError:ERROR_CODE_NO_ADS_TO_SHOW
                                   withMessage:[NSString stringWithFormat:logShowFailed, networkName]];
@@ -91,13 +100,12 @@
     }
 
     dispatch_async(dispatch_get_main_queue(), ^{
-        self.rewardedAd.controller = viewController;
-        [self.rewardedAd presentAd];
+        [self.rewardedAd showFrom:viewController];
     });
 }
 
 - (BOOL)isAdAvailableWithAdData:(ISAdData *)adData {
-    return self.rewardedAd && [self.rewardedAd canShow];
+    return self.rewardedAd && self.rewardedAd.canShow;
 }
 
 - (void)destroyAdWithAdData:(ISAdData *)adData {
@@ -124,10 +132,9 @@
         [delegate failureWithError:logAdapterNil];
         return;
     }
-    
-    [adapter collectBiddingDataWithAdFormat:BidMachineAdFormat.rewarded
-                              placementId:placementId
-                                 delegate:delegate];
+
+    [adapter collectBiddingDataWithPlacementId:placementId
+                                      delegate:delegate];
 }
 
 @end

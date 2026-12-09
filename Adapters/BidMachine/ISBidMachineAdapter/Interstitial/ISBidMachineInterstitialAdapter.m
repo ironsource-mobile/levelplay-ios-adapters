@@ -30,36 +30,24 @@
     NSString *placementId = [adData getString:placementIdKey];
     LogAdapterApi_Internal(logPlacementId, placementId);
 
-    NSError *placementError = nil;
-    BidMachinePlacement *placement = [BidMachineSdk.shared placement:BidMachineAdFormat.interstitial
-                                                               error:&placementError
-                                                             builder:^(id<BidMachinePlacementBuilderProtocol> builder) {
-        if (placementId.length > 0) {
-            [builder withPlacementId:placementId];
-        }
-    }];
+    ISBidMachineAdapter *adapter = (ISBidMachineAdapter *)[self getNetworkAdapter];
+    BidMachineInstance *instance = adapter.bidMachineInstance;
 
-    if (!placement || placementError) {
-        LogInternal_Error(logError, placementError.description);
+    if (!instance) {
+        LogAdapterApi_Internal(logInstanceNil);
         [delegate adDidFailToLoadWithErrorType:ISAdapterErrorTypeInternal
-                                     errorCode:placementError.code
-                                  errorMessage:placementError.description];
+                                     errorCode:ERROR_CODE_INIT_FAILED
+                                  errorMessage:logInstanceNil];
         return;
     }
 
-    BidMachineAuctionRequest *auctionRequest = [BidMachineSdk.shared auctionRequestWithPlacement:placement
-                                                                                         builder:^(id<BidMachineAuctionRequestBuilderProtocol> builder) {
-        [builder withPayload:adData.serverData];
-    }];
-
     __weak ISBidMachineInterstitialAdapter *weakSelf = self;
-    [BidMachineSdk.shared interstitialWithRequest:auctionRequest
-                                       completion:^(BidMachineInterstitial * _Nullable interstitial, NSError * _Nullable error) {
+    void (^completion)(BidMachineInterstitial * _Nullable, BidMachineError * _Nullable) = ^(BidMachineInterstitial * _Nullable interstitial, BidMachineError * _Nullable error) {
         __typeof__(self) strongSelf = weakSelf;
         if (error || !interstitial) {
             NSInteger code = error ? error.code : ERROR_CODE_NO_ADS_TO_SHOW;
             NSString *description = error ? error.description : [NSString stringWithFormat:logLoadFailed, networkName];
-            ISAdapterErrorType errorType = (code == bidMachineNoFillErrorCode) ? ISAdapterErrorTypeNoFill : ISAdapterErrorTypeInternal;
+            ISAdapterErrorType errorType = (code == BidMachineErrorCodeNoContent) ? ISAdapterErrorTypeNoFill : ISAdapterErrorTypeInternal;
             LogInternal_Error(logError, description);
             [delegate adDidFailToLoadWithErrorType:errorType
                                          errorCode:code
@@ -67,13 +55,34 @@
             return;
         }
 
+        if (!strongSelf) {
+            LogInternal_Error(logError, logAdapterNil);
+            [delegate adDidFailToLoadWithErrorType:ISAdapterErrorTypeInternal
+                                         errorCode:ISAdapterErrorInternal
+                                      errorMessage:logAdapterNil];
+            return;
+        }
+
         strongSelf.interstitialAdDelegate = [[ISBidMachineInterstitialDelegate alloc] initWithAdapter:strongSelf
                                                                                              delegate:delegate];
         strongSelf.interstitialAd = interstitial;
-
         strongSelf.interstitialAd.delegate = strongSelf.interstitialAdDelegate;
-        [strongSelf.interstitialAd loadAd];
-    }];
+
+        NSString *creativeId = interstitial.auctionInfo.creativeId;
+        LogAdapterDelegate_Internal(logCreativeId, creativeId);
+        if (creativeId.length) {
+            NSDictionary<NSString *, id> *extraData = @{creativeIdKey: creativeId};
+            [delegate adDidLoadWithExtraData:extraData];
+        } else {
+            [delegate adDidLoad];
+        }
+    };
+
+    if (adData.serverData.length > 0) {
+        [instance loadInterstitialWithPayload:adData.serverData completion:completion];
+    } else {
+        [instance loadInterstitialWithPlacement:[adapter placementWithId:placementId] completion:completion];
+    }
 }
 
 - (void)showAdWithViewController:(UIViewController *)viewController
@@ -91,13 +100,12 @@
     }
 
     dispatch_async(dispatch_get_main_queue(), ^{
-        self.interstitialAd.controller = viewController;
-        [self.interstitialAd presentAd];
+        [self.interstitialAd showFrom:viewController];
     });
 }
 
 - (BOOL)isAdAvailableWithAdData:(ISAdData *)adData {
-    return self.interstitialAd && [self.interstitialAd canShow];
+    return self.interstitialAd && self.interstitialAd.canShow;
 }
 
 - (void)destroyAdWithAdData:(ISAdData *)adData {
@@ -125,9 +133,8 @@
         return;
     }
 
-    [adapter collectBiddingDataWithAdFormat:BidMachineAdFormat.interstitial
-                              placementId:placementId
-                                 delegate:delegate];
+    [adapter collectBiddingDataWithPlacementId:placementId
+                                      delegate:delegate];
 }
 
 @end

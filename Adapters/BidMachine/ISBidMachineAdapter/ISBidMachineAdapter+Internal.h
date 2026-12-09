@@ -11,9 +11,12 @@
 
 @interface ISBidMachineAdapter ()
 
+@property (nonatomic, readonly, nullable) BidMachineInstance *bidMachineInstance;
+
+- (nullable BidMachinePlacement *)placementWithId:(nullable NSString *)placementId;
+
 // Bidding data collection
-- (void)collectBiddingDataWithAdFormat:(BidMachineAdFormat *)adFormat
-                           placementId:(NSString *)placementId
-                              delegate:(id<ISBiddingDataDelegate>)delegate;
+- (void)collectBiddingDataWithPlacementId:(nullable NSString *)placementId
+                                 delegate:(nonnull id<ISBiddingDataDelegate>)delegate;
 
 @end

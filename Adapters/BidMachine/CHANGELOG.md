@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 5.12.0
+* Supporting SDK version 4.0.0
+* Updated minimum supported iOS version to 15.0
+* Removed forwarding of `do_not_sell` metadata. The SDK reads US privacy signals from the IAB preferences written by the app's CMP
+
 ## Version 5.11.0
 * Added reporting of ad expiry for rewarded and interstitial ads
 

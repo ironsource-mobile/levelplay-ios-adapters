@@ -32,8 +32,8 @@
     NSString *placementId = [adData getString:placementIdKey];
     LogAdapterApi_Internal(logPlacementId, placementId);
 
-    BidMachineAdFormat *bannerFormat = [self getBannerFormat:size];
-    if (bannerFormat == nil) {
+    BidMachineBannerSize *bannerSize = [self getBannerSize:size];
+    if (bannerSize == nil) {
         NSError *error = [NSError errorWithDomain:networkName
                                              code:ERROR_BN_UNSUPPORTED_SIZE
                                          userInfo:@{NSLocalizedDescriptionKey:logUnsupportedBannerSize}];
@@ -44,36 +44,24 @@
         return;
     }
 
-    NSError *placementError = nil;
-    BidMachinePlacement *placement = [BidMachineSdk.shared placement:bannerFormat
-                                                               error:&placementError
-                                                             builder:^(id<BidMachinePlacementBuilderProtocol> builder) {
-        if (placementId.length > 0) {
-            [builder withPlacementId:placementId];
-        }
-    }];
+    ISBidMachineAdapter *adapter = (ISBidMachineAdapter *)[self getNetworkAdapter];
+    BidMachineInstance *instance = adapter.bidMachineInstance;
 
-    if (!placement || placementError) {
-        LogInternal_Error(logError, placementError.description);
+    if (!instance) {
+        LogAdapterApi_Internal(logInstanceNil);
         [delegate adDidFailToLoadWithErrorType:ISAdapterErrorTypeInternal
-                                     errorCode:placementError.code
-                                  errorMessage:placementError.description];
+                                     errorCode:ERROR_CODE_INIT_FAILED
+                                  errorMessage:logInstanceNil];
         return;
     }
 
-    BidMachineAuctionRequest *auctionRequest = [BidMachineSdk.shared auctionRequestWithPlacement:placement
-                                                                                         builder:^(id<BidMachineAuctionRequestBuilderProtocol> builder) {
-        [builder withPayload:adData.serverData];
-    }];
-
     __weak ISBidMachineBannerAdapter *weakSelf = self;
-    [BidMachineSdk.shared bannerWithRequest:auctionRequest
-                                 completion:^(BidMachineBanner * _Nullable banner, NSError * _Nullable error) {
+    void (^completion)(BidMachineBanner * _Nullable, BidMachineError * _Nullable) = ^(BidMachineBanner * _Nullable banner, BidMachineError * _Nullable error) {
         __typeof__(self) strongSelf = weakSelf;
         if (error || !banner) {
             NSInteger code = error ? error.code : ERROR_CODE_NO_ADS_TO_SHOW;
             NSString *description = error ? error.description : [NSString stringWithFormat:logLoadFailed, networkName];
-            ISAdapterErrorType errorType = (code == bidMachineNoFillErrorCode) ? ISAdapterErrorTypeNoFill : ISAdapterErrorTypeInternal;
+            ISAdapterErrorType errorType = (code == BidMachineErrorCodeNoContent) ? ISAdapterErrorTypeNoFill : ISAdapterErrorTypeInternal;
             LogInternal_Error(logError, description);
             [delegate adDidFailToLoadWithErrorType:errorType
                                          errorCode:code
@@ -81,25 +69,56 @@
             return;
         }
 
-        strongSelf.bannerAdDelegate = [[ISBidMachineBannerDelegate alloc] initWithBanner:banner
-                                                                                 delegate:delegate];
-        strongSelf.bannerAdView = banner;
+        if (!strongSelf) {
+            LogInternal_Error(logError, logAdapterNil);
+            [delegate adDidFailToLoadWithErrorType:ISAdapterErrorTypeInternal
+                                         errorCode:ISAdapterErrorInternal
+                                      errorMessage:logAdapterNil];
+            return;
+        }
 
-        dispatch_async(dispatch_get_main_queue(), ^{
-            strongSelf.bannerAdView.controller = viewController;
-            strongSelf.bannerAdView.delegate = strongSelf.bannerAdDelegate;
-            [strongSelf.bannerAdView loadAd];
-        });
-    }];
+        strongSelf.bannerAdDelegate = [[ISBidMachineBannerDelegate alloc] initWithDelegate:delegate];
+        strongSelf.bannerAdView = banner;
+        banner.rootViewController = viewController;
+        banner.delegate = strongSelf.bannerAdDelegate;
+
+        CGSize bannerViewSize = bannerSize.cgSize;
+        if (bannerViewSize.height <= 0) {
+            bannerViewSize = banner.adSize.cgSize;
+        }
+        banner.frame = CGRectMake(0, 0, bannerViewSize.width, bannerViewSize.height);
+
+        NSString *creativeId = banner.auctionInfo.creativeId;
+        LogAdapterDelegate_Internal(logCreativeId, creativeId);
+        if (creativeId.length) {
+            NSDictionary<NSString *, id> *extraData = @{creativeIdKey: creativeId};
+            [delegate adDidLoadWithView:banner
+                              extraData:extraData];
+        } else {
+            [delegate adDidLoadWithView:banner];
+        }
+    };
+
+    if (adData.serverData.length > 0) {
+        [instance loadBannerWithPayload:adData.serverData
+                                   size:bannerSize
+                             completion:completion];
+    } else {
+        [instance loadBannerWithPlacement:[adapter placementWithId:placementId]
+                                     size:bannerSize
+                               completion:completion];
+    }
 }
 
 - (void)destroyAdWithAdData:(ISAdData *)adData {
     LogAdapterApi_Internal(logEmptyCallback);
 
-    self.bannerAdView.controller = nil;
-    self.bannerAdView.delegate = nil;
-    self.bannerAdView = nil;
-    self.bannerAdDelegate = nil;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        self.bannerAdView.rootViewController = nil;
+        self.bannerAdView.delegate = nil;
+        self.bannerAdView = nil;
+        self.bannerAdDelegate = nil;
+    });
 }
 
 #pragma mark - Helper Methods
@@ -112,9 +131,9 @@
 
     if ([adUnitData objectForKey:bannerSizeKey]) {
         ISBannerSize *size = [adUnitData objectForKey:bannerSizeKey];
-        BidMachineAdFormat *bannerFormat = [self getBannerFormat:size];
+        BidMachineBannerSize *bannerSize = [self getBannerSize:size];
 
-        if (bannerFormat == nil) {
+        if (bannerSize == nil) {
             LogAdapterApi_Internal(logTokenFailed);
             [delegate failureWithError:logTokenFailed];
             return;
@@ -128,28 +147,30 @@
             return;
         }
 
-        [adapter collectBiddingDataWithAdFormat:bannerFormat
-                                  placementId:placementId
-                                     delegate:delegate];
+        [adapter collectBiddingDataWithPlacementId:placementId
+                                          delegate:delegate];
     } else {
         LogAdapterApi_Internal(logTokenFailed);
         [delegate failureWithError:logTokenFailed];
     }
 }
 
-- (BidMachineAdFormat *)getBannerFormat:(ISBannerSize *)size {
+- (BidMachineBannerSize *)getBannerSize:(ISBannerSize *)size {
+    BidMachineBannerSize *bannerSize = nil;
+
     if ([size.sizeDescription isEqualToString:sizeBanner]) {
-        return BidMachineAdFormat.banner320x50;
+        bannerSize = BidMachineBannerSize.banner;
     } else if ([size.sizeDescription isEqualToString:sizeRectangle]) {
-        return BidMachineAdFormat.banner300x250;
+        bannerSize = BidMachineBannerSize.mrec;
     } else if ([size.sizeDescription isEqualToString:sizeSmart]) {
         if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) {
-            return BidMachineAdFormat.banner728x90;
+            bannerSize = BidMachineBannerSize.leaderboard;
         } else {
-            return BidMachineAdFormat.banner320x50;
+            bannerSize = BidMachineBannerSize.banner;
         }
     }
-    return nil;
+
+    return bannerSize;
 }
 
 @end

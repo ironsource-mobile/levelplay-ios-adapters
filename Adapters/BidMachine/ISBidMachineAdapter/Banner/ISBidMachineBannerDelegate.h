@@ -9,14 +9,11 @@
 #import <BidMachine/BidMachine-Swift.h>
 
 @protocol ISBannerAdDelegate;
-@class BidMachineBanner;
 
-@interface ISBidMachineBannerDelegate : NSObject <BidMachineAdDelegate>
+@interface ISBidMachineBannerDelegate : NSObject <BidMachineBannerDelegate>
 
-@property (nonatomic, strong) BidMachineBanner         *banner;
-@property (nonatomic, weak) id<ISBannerAdDelegate>     delegate;
+@property (nonatomic, weak) id<ISBannerAdDelegate> delegate;
 
-- (instancetype)initWithBanner:(BidMachineBanner *)banner
-                      delegate:(id<ISBannerAdDelegate>)delegate;
+- (instancetype)initWithDelegate:(id<ISBannerAdDelegate>)delegate;
 
 @end

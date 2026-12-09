@@ -9,6 +9,7 @@
 
 // Network name
 static NSString * const networkName = @"BidMachine";
+static NSString * const mediationName = @"ironsource";
 
 // Configuration keys
 static NSString * const sourceIdKey = @"sourceId";
@@ -21,15 +22,12 @@ static NSString * const tokenKey = @"token";
 
 // Metadata keys
 static NSString * const metaDataCOPPAKey = @"BidMachine_COPPA";
-static NSString * const metaDataCCPAConsentValue = @"1YN-";
-static NSString * const metaDataCCPANoConsentValue = @"1YY-";
 
 // Log format strings
 static NSString * const logSourceId = @"sourceId = %@";
 static NSString * const logPlacementId = @"placementId = %@";
 static NSString * const logError = @"Error: %@";
 static NSString * const logConsent = @"consent = %@";
-static NSString * const logCCPA = @"CCPA = %@";
 static NSString * const logCOPPA = @"COPPA = %@";
 static NSString * const logInitSuccess = @"Init success";
 static NSString * const logLoadFailed = @"Failed to load %@ ad";
@@ -42,11 +40,9 @@ static NSString * const logMetaDataSet = @"setMetaData key = %@, value = %@";
 static NSString * const logCreativeId = @"creativeId = %@";
 static NSString * const logEmptyCallback = @"";
 static NSString * const logAdapterNil = @"Adapter instance is nil";
+static NSString * const logInstanceNil = @"BidMachine instance is nil since init hasn't finished successfully";
 static NSString * const logMissingParam = @"Missing or invalid %@";
 static NSString * const logAdExpired = @"ads are expired";
-
-// Error codes
-static const NSInteger bidMachineNoFillErrorCode = 103;
 
 // Banner size descriptions
 static NSString * const sizeBanner = @"BANNER";
