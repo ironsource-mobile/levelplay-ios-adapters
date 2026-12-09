@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 5.4.0
+* Supporting SDK version 10.2.5
+* Interstitial and rewarded callbacks are registered per placement, so other SuperAwesome integrations in the app can no longer overwrite them
+* The reported network SDK version is read from the SuperAwesome SDK
+
 ## Version 5.3.0
 * Supporting SDK version 10.2.4
 
