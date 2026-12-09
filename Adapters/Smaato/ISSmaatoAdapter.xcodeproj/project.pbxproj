@@ -142,6 +142,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				672284F97755E41314CA1755 /* PBXTargetDependency */,
+				CB9B05400F847BBB78DC5584 /* PBXTargetDependency */,
 			);
 			name = ISSmaatoAdapter;
 			packageProductDependencies = (
@@ -157,7 +159,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					5EC7776E76E5D93AC48F95D3 = {
 						DevelopmentTeam = NLKYWCU5C3;
@@ -174,6 +176,10 @@
 			);
 			mainGroup = 305402D10EF1AB2D05267FEA;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				42A658CE24CF05290859E6F6 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
+				A2B6715040AFAF0F2D778CB2 /* XCRemoteSwiftPackageReference "Smaato-ios-sdk-standalone" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 36B4C359D29C6A710DD33727 /* Products */;
 			projectDirPath = "";
@@ -221,6 +227,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		672284F97755E41314CA1755 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_B70C11D1-254E-4E76-9539-DD7FA5895259" /* UnityMediationSDK */;
+		};
+		CB9B05400F847BBB78DC5584 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_0F8A4063-E4F5-4450-AFF3-DC29225A2082" /* SmaatoSDK */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		1A9627A00521FF322EAE2A10 /* Release */ = {
@@ -420,6 +437,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		42A658CE24CF05290859E6F6 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 9.8.0;
+			};
+		};
+		A2B6715040AFAF0F2D778CB2 /* XCRemoteSwiftPackageReference "Smaato-ios-sdk-standalone" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/vervegroup/Smaato-ios-sdk-standalone";
+			requirement = {
+				kind = exactVersion;
+				version = 23.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		"TEMP_0F8A4063-E4F5-4450-AFF3-DC29225A2082" /* SmaatoSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A2B6715040AFAF0F2D778CB2 /* XCRemoteSwiftPackageReference "Smaato-ios-sdk-standalone" */;
+			productName = SmaatoSDK;
+		};
+		"TEMP_B70C11D1-254E-4E76-9539-DD7FA5895259" /* UnityMediationSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 42A658CE24CF05290859E6F6 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
+			productName = UnityMediationSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E0454549AC2F9F00A81FCA98 /* Project object */;
 }
