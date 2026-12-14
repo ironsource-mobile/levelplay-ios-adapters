@@ -142,6 +142,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				910254D1BEBDBBD61829C499 /* PBXTargetDependency */,
+				CE300D07D18F8FFAAF40C743 /* PBXTargetDependency */,
 			);
 			name = ISFyberAdapter;
 			packageProductDependencies = (
@@ -174,6 +176,10 @@
 			);
 			mainGroup = 6A2505DB0686252E4C9F9C6E;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2E06C11C3346C05AC5817A56 /* XCRemoteSwiftPackageReference "DTExchangeSDK-iOS-SPM" */,
+				DA0D2292BA1631B7BC7EC451 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 994FF251308CE3103A762744 /* Products */;
 			projectDirPath = "";
@@ -221,6 +227,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		910254D1BEBDBBD61829C499 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_3E0CDC01-C781-45BD-ABBA-CC4563F2463C" /* UnityMediationSDK */;
+		};
+		CE300D07D18F8FFAAF40C743 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_61AF00AD-A630-422E-A769-E88EBD8A4215" /* DTExchangeSDK */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		672455EF0B34AA45DFA9A3D4 /* Release */ = {
@@ -420,6 +437,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2E06C11C3346C05AC5817A56 /* XCRemoteSwiftPackageReference "DTExchangeSDK-iOS-SPM" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/DigitalTurbine/DTExchangeSDK-iOS-SPM";
+			requirement = {
+				kind = exactVersion;
+				version = 8.5.4;
+			};
+		};
+		DA0D2292BA1631B7BC7EC451 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 9.8.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		"TEMP_3E0CDC01-C781-45BD-ABBA-CC4563F2463C" /* UnityMediationSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA0D2292BA1631B7BC7EC451 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
+			productName = UnityMediationSDK;
+		};
+		"TEMP_61AF00AD-A630-422E-A769-E88EBD8A4215" /* DTExchangeSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2E06C11C3346C05AC5817A56 /* XCRemoteSwiftPackageReference "DTExchangeSDK-iOS-SPM" */;
+			productName = DTExchangeSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 40162926DAA555005D89A9B7 /* Project object */;
 }
