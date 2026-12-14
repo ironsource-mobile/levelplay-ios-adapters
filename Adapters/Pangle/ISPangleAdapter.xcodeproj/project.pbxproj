@@ -231,11 +231,11 @@
 /* Begin PBXTargetDependency section */
 		8877E2EC043B10FCD98BD7CB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			productRef = "TEMP_88AF1A4A-E594-4B71-812B-262065084E33" /* UnityMediationSDK */;
+			productRef = "TEMP_3EBAED0D-63E6-4093-AA98-1DDAC292CFEE" /* UnityMediationSDK */;
 		};
 		967A6E0CB4D2D01970CE5E94 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			productRef = "TEMP_35855E8B-BFCD-4DF6-9F31-FEFDFB1AC4BA" /* AdsGlobalPackage */;
+			productRef = "TEMP_86A712DF-62CF-4F79-8962-C0E15542DC24" /* AdsGlobalPackage */;
 		};
 /* End PBXTargetDependency section */
 
@@ -452,21 +452,21 @@
 			repositoryURL = "https://github.com/bytedance/AdsGlobalPackage";
 			requirement = {
 				kind = exactVersion;
-				version = "8.5.0-release.5";
+				version = "8.5.0-release.6";
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		"TEMP_35855E8B-BFCD-4DF6-9F31-FEFDFB1AC4BA" /* AdsGlobalPackage */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 69E330EBD401337C6DFCD1C3 /* XCRemoteSwiftPackageReference "AdsGlobalPackage" */;
-			productName = AdsGlobalPackage;
-		};
-		"TEMP_88AF1A4A-E594-4B71-812B-262065084E33" /* UnityMediationSDK */ = {
+		"TEMP_3EBAED0D-63E6-4093-AA98-1DDAC292CFEE" /* UnityMediationSDK */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 68EF98A4A61620940B5EA6E9 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
 			productName = UnityMediationSDK;
+		};
+		"TEMP_86A712DF-62CF-4F79-8962-C0E15542DC24" /* AdsGlobalPackage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 69E330EBD401337C6DFCD1C3 /* XCRemoteSwiftPackageReference "AdsGlobalPackage" */;
+			productName = AdsGlobalPackage;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
