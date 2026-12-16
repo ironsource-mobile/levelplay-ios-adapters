@@ -231,11 +231,11 @@
 /* Begin PBXTargetDependency section */
 		672284F97755E41314CA1755 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			productRef = "TEMP_B70C11D1-254E-4E76-9539-DD7FA5895259" /* UnityMediationSDK */;
+			productRef = "TEMP_8B232DB4-DCAA-478E-8AFC-842319E7A991" /* UnityMediationSDK */;
 		};
 		CB9B05400F847BBB78DC5584 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			productRef = "TEMP_0F8A4063-E4F5-4450-AFF3-DC29225A2082" /* SmaatoSDK */;
+			productRef = "TEMP_EBB0E9E2-3E28-4EC1-9653-F42741CB2EE8" /* SmaatoSDK */;
 		};
 /* End PBXTargetDependency section */
 
@@ -452,21 +452,21 @@
 			repositoryURL = "https://github.com/vervegroup/Smaato-ios-sdk-standalone";
 			requirement = {
 				kind = exactVersion;
-				version = 23.3.0;
+				version = 23.3.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		"TEMP_0F8A4063-E4F5-4450-AFF3-DC29225A2082" /* SmaatoSDK */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A2B6715040AFAF0F2D778CB2 /* XCRemoteSwiftPackageReference "Smaato-ios-sdk-standalone" */;
-			productName = SmaatoSDK;
-		};
-		"TEMP_B70C11D1-254E-4E76-9539-DD7FA5895259" /* UnityMediationSDK */ = {
+		"TEMP_8B232DB4-DCAA-478E-8AFC-842319E7A991" /* UnityMediationSDK */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 42A658CE24CF05290859E6F6 /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
 			productName = UnityMediationSDK;
+		};
+		"TEMP_EBB0E9E2-3E28-4EC1-9653-F42741CB2EE8" /* SmaatoSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A2B6715040AFAF0F2D778CB2 /* XCRemoteSwiftPackageReference "Smaato-ios-sdk-standalone" */;
+			productName = SmaatoSDK;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
