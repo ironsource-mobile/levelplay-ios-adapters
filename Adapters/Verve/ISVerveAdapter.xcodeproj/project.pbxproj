@@ -231,11 +231,11 @@
 /* Begin PBXTargetDependency section */
 		D6D262B10526C0F27281CA1C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			productRef = "TEMP_D9AD2F73-15DE-4B78-8124-F71BA2370781" /* UnityMediationSDK */;
+			productRef = "TEMP_591BC3BD-B688-4CCC-A74E-4CB2E32A1835" /* UnityMediationSDK */;
 		};
 		FAD2C161ADD26BF33A801AB2 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			productRef = "TEMP_7C4DCD8B-CC3C-4D30-A356-377A8791361C" /* HyBid */;
+			productRef = "TEMP_B6E739E7-0BEB-4998-BCAD-FD7B857BF506" /* HyBid */;
 		};
 /* End PBXTargetDependency section */
 
@@ -444,7 +444,7 @@
 			repositoryURL = "https://github.com/vervegroup/hybid-ios-spm-sdk";
 			requirement = {
 				kind = exactVersion;
-				version = 3.10.0;
+				version = 3.10.1;
 			};
 		};
 		FD3C6D1AD28E9271D56FC0DE /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
@@ -458,15 +458,15 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		"TEMP_7C4DCD8B-CC3C-4D30-A356-377A8791361C" /* HyBid */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D9AE70935271833CF2E0AD6C /* XCRemoteSwiftPackageReference "hybid-ios-spm-sdk" */;
-			productName = HyBid;
-		};
-		"TEMP_D9AD2F73-15DE-4B78-8124-F71BA2370781" /* UnityMediationSDK */ = {
+		"TEMP_591BC3BD-B688-4CCC-A74E-4CB2E32A1835" /* UnityMediationSDK */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = FD3C6D1AD28E9271D56FC0DE /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
 			productName = UnityMediationSDK;
+		};
+		"TEMP_B6E739E7-0BEB-4998-BCAD-FD7B857BF506" /* HyBid */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D9AE70935271833CF2E0AD6C /* XCRemoteSwiftPackageReference "hybid-ios-spm-sdk" */;
+			productName = HyBid;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
