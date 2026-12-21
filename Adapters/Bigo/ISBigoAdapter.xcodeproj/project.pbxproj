@@ -142,6 +142,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				D33B0B5E39735F8CFBDB2ABD /* PBXTargetDependency */,
+				E99050BCA25265785E2E63AC /* PBXTargetDependency */,
 			);
 			name = ISBigoAdapter;
 			packageProductDependencies = (
@@ -157,7 +159,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					4580E913C6CDC010188108B7 = {
 						DevelopmentTeam = NLKYWCU5C3;
@@ -174,6 +176,10 @@
 			);
 			mainGroup = 46E538D2A27857A3A6B66D63;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0635C3E367068057E2062C2F /* XCRemoteSwiftPackageReference "BigoADS-Swift-Package" */,
+				C0DAF76D449850BF433CD0DC /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2C6AB1A6DE79A672D0633BA8 /* Products */;
 			projectDirPath = "";
@@ -221,6 +227,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D33B0B5E39735F8CFBDB2ABD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_9CE8A740-6172-4E9E-B0FC-2AB5BAECE2CE" /* UnityMediationSDK */;
+		};
+		E99050BCA25265785E2E63AC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = "TEMP_4083CF72-0AD0-4C14-89CE-EEB74C16A746" /* BigoADS */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0C7CA3ACFB34FDF13EAB3F7C /* Release */ = {
@@ -420,6 +437,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0635C3E367068057E2062C2F /* XCRemoteSwiftPackageReference "BigoADS-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/bigo-ads/BigoADS-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 6.3.0;
+			};
+		};
+		C0DAF76D449850BF433CD0DC /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-Swift-Package";
+			requirement = {
+				kind = exactVersion;
+				version = 9.8.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		"TEMP_4083CF72-0AD0-4C14-89CE-EEB74C16A746" /* BigoADS */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0635C3E367068057E2062C2F /* XCRemoteSwiftPackageReference "BigoADS-Swift-Package" */;
+			productName = BigoADS;
+		};
+		"TEMP_9CE8A740-6172-4E9E-B0FC-2AB5BAECE2CE" /* UnityMediationSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0DAF76D449850BF433CD0DC /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
+			productName = UnityMediationSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = CCA436BDA7C3D499FDE28D20 /* Project object */;
 }

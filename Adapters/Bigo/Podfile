@@ -1,8 +1,0 @@
-# Uncomment the next line to define a global platform for your project
-platform :ios, '13.0'
-use_frameworks!
-
-target 'ISBigoAdapter' do
-  pod 'IronSourceSDK', '9.7.0.0'
-  pod 'BigoADS', '6.2.0'
-end
